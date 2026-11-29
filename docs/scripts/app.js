@@ -1,11 +1,9 @@
 import { loadApiSettings, validateGasApiUrl } from './config.js';
 import { callGasAction } from './api-client.js';
-import { registerServiceWorker, setupInstallButton } from './pwa.js';
+import { registerServiceWorker } from './pwa.js';
 
 const elements = {
   networkBadge: document.getElementById('network-badge'),
-  installButton: document.getElementById('install-app-button'),
-  installStatus: document.getElementById('install-status'),
   echoForm: document.getElementById('echo-form'),
   echoMessageInput: document.getElementById('echo-message-input'),
   echoSubmitButton: document.getElementById('echo-submit-button'),
@@ -16,10 +14,6 @@ const elements = {
 
 function init() {
   registerServiceWorker();
-  setupInstallButton({
-    installButton: elements.installButton,
-    statusElement: elements.installStatus
-  });
 
   updateNetworkBadge();
   window.addEventListener('online', updateNetworkBadge);

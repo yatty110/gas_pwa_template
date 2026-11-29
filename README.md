@@ -34,7 +34,7 @@
 │   ├── scripts/
 │   │   ├── config.js               # GAS URL / トークンの localStorage 管理と検証
 │   │   ├── api-client.js           # GAS制約対応の fetch クライアント
-│   │   ├── pwa.js                  # SW登録・インストールボタン制御
+│   │   ├── pwa.js                  # Service Worker 登録
 │   │   ├── app.js                  # トップページ用ロジック (実アプリではここを書き換え)
 │   │   └── settings.js             # API接続設定ページ用ロジック
 │   └── icons/                      # PWA用 PNG アイコン一式
@@ -263,8 +263,8 @@ npm run dev
 2. GAS の `/exec` URL と `API_TOKEN` を入力し、「GET疎通テスト」および「設定を保存」を実行します。
 3. 「ツールへ戻る」からトップページ (`./`) に戻り、「POST疎通テスト (`echo`)」でメッセージを送信して GAS からの JSON 応答が返ることを確認します。
 4. スマートフォンでホーム画面に追加します。
-   - **Android (Chrome)**: ヘッダの「アプリをインストール」ボタン、またはブラウザメニューの「アプリをインストール」/「ホーム画面に追加」。
-   - **iOS (Safari)**: 共有ボタン >「ホーム画面に追加」(iOS Safari はインストールボタン用 API に未対応のため、手動操作が必要です)。
+   - **Android (Chrome)**: ブラウザメニュー >「アプリをインストール」または「ホーム画面に追加」。
+   - **iOS (Safari)**: 共有ボタン >「ホーム画面に追加」。
 
 ## npm scripts 一覧
 

@@ -9,7 +9,7 @@
  *   or non-GET requests; keep API calls strictly network-only so data never goes stale.
  */
 
-const CACHE_VERSION = 'gas-pwa-v2';
+const CACHE_VERSION = 'gas-pwa-v3';
 const APP_SHELL_CACHE = 'app-shell-' + CACHE_VERSION;
 
 const PRECACHE_URLS = [
