@@ -35,70 +35,6 @@
   <main class="container main-stack">
     <p id="install-status" class="status-banner" role="status" hidden></p>
 
-    <section class="card" aria-labelledby="settings-heading">
-      <details id="settings-details" open>
-        <summary class="disclosure-summary">
-          <span id="settings-heading">API接続設定 (端末ローカル保存)</span>
-        </summary>
-        <div class="disclosure-body">
-          <form id="settings-form" aria-labelledby="settings-heading" novalidate>
-            <div class="form-field">
-              <label for="gas-url-input">GAS WebアプリURL (<code>/exec</code>)</label>
-              <input
-                id="gas-url-input"
-                name="gasApiUrl"
-                type="url"
-                inputmode="url"
-                autocomplete="url"
-                autocorrect="off"
-                autocapitalize="none"
-                spellcheck="false"
-                enterkeyhint="next"
-                placeholder="https://script.google.com/macros/s/.../exec"
-                required
-              >
-            </div>
-
-            <div class="form-field">
-              <label for="api-token-input">APIトークン (<code>API_TOKEN</code>)</label>
-              <div class="password-row">
-                <input
-                  id="api-token-input"
-                  name="apiToken"
-                  type="password"
-                  autocomplete="current-password"
-                  autocorrect="off"
-                  autocapitalize="none"
-                  spellcheck="false"
-                  enterkeyhint="done"
-                >
-                <button
-                  id="toggle-token-visibility"
-                  type="button"
-                  class="button-secondary"
-                  aria-pressed="false"
-                  aria-controls="api-token-input"
-                >
-                  表示
-                </button>
-              </div>
-            </div>
-
-            <div class="button-group">
-              <button type="submit" class="button-primary">設定を保存</button>
-              <button id="health-check-button" type="button" class="button-secondary">
-                GET疎通テスト
-              </button>
-              <button id="clear-settings-button" type="button" class="button-danger">
-                消去
-              </button>
-            </div>
-          </form>
-          <p id="settings-status" class="status-text" role="status"></p>
-        </div>
-      </details>
-    </section>
-
     <section class="card" aria-labelledby="echo-heading">
       <h2 id="echo-heading">POST疎通テスト (<code>echo</code>)</h2>
       <form id="echo-form" aria-labelledby="echo-heading" novalidate>
@@ -133,8 +69,10 @@
   </main>
 
   <footer class="app-footer">
-    <div class="container">
+    <div class="container footer-row">
       <p>GitHub Pages (PWA) + Google Apps Script (JSON API) Minimal Template</p>
+      <!-- Keep a navigation link so settings remain reachable inside standalone PWA mode without an address bar. -->
+      <a class="footer-link" href="./settings.html">接続設定</a>
     </div>
   </footer>
 

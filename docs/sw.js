@@ -9,12 +9,13 @@
  *   or non-GET requests; keep API calls strictly network-only so data never goes stale.
  */
 
-const CACHE_VERSION = 'gas-pwa-v1';
+const CACHE_VERSION = 'gas-pwa-v2';
 const APP_SHELL_CACHE = 'app-shell-' + CACHE_VERSION;
 
 const PRECACHE_URLS = [
   './',
   './index.html',
+  './settings.html',
   './offline.html',
   './manifest.webmanifest',
   './styles/app.css',
@@ -22,6 +23,7 @@ const PRECACHE_URLS = [
   './scripts/api-client.js',
   './scripts/pwa.js',
   './scripts/app.js',
+  './scripts/settings.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',

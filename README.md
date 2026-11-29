@@ -24,7 +24,8 @@
 │   └── dev-server.mjs              # npm run dev 用の依存ゼロ静的サーバー
 ├── docs/                           # GitHub Pages の公開対象ディレクトリ
 │   ├── .nojekyll                   # Jekyll 処理を無効化
-│   ├── index.html                  # 最小構成UI (接続設定 + echo 疎通テスト)
+│   ├── index.html                  # トップページ (ツール機能のみ表示)
+│   ├── settings.html               # API接続設定ページ (GAS URL / APIトークン設定)
 │   ├── offline.html                # オフライン時フォールバック画面
 │   ├── manifest.webmanifest        # 相対パス (./) 対応の Web App Manifest
 │   ├── sw.js                       # App Shell キャッシュ用 Service Worker
@@ -34,7 +35,8 @@
 │   │   ├── config.js               # GAS URL / トークンの localStorage 管理と検証
 │   │   ├── api-client.js           # GAS制約対応の fetch クライアント
 │   │   ├── pwa.js                  # SW登録・インストールボタン制御
-│   │   └── app.js                  # 画面イベント (実アプリではここを書き換え)
+│   │   ├── app.js                  # トップページ用ロジック (実アプリではここを書き換え)
+│   │   └── settings.js             # API接続設定ページ用ロジック
 │   └── icons/                      # PWA用 PNG アイコン一式
 │       ├── icon-192.png
 │       ├── icon-512.png
@@ -257,9 +259,9 @@ npm run dev
 
 ### 4. スマートフォンでの動作確認と PWA 化
 
-1. GitHub Pages の公開 URL (またはローカル `http://127.0.0.1:8080/`) を開きます。
-2. 「API接続設定」に GAS の `/exec` URL と `API_TOKEN` を入力して「GET疎通テスト」および「設定を保存」を実行します。
-3. 「POST疎通テスト (`echo`)」でメッセージを送信し、GAS からの JSON 応答が返ることを確認します。
+1. 設定ページ (`https://<username>.github.io/<repository>/settings.html` またはローカル `http://127.0.0.1:8080/settings.html`、トップページ下部の「接続設定」リンクからも開けます) を開きます。
+2. GAS の `/exec` URL と `API_TOKEN` を入力し、「GET疎通テスト」および「設定を保存」を実行します。
+3. 「ツールへ戻る」からトップページ (`./`) に戻り、「POST疎通テスト (`echo`)」でメッセージを送信して GAS からの JSON 応答が返ることを確認します。
 4. スマートフォンでホーム画面に追加します。
    - **Android (Chrome)**: ヘッダの「アプリをインストール」ボタン、またはブラウザメニューの「アプリをインストール」/「ホーム画面に追加」。
    - **iOS (Safari)**: 共有ボタン >「ホーム画面に追加」(iOS Safari はインストールボタン用 API に未対応のため、手動操作が必要です)。
@@ -278,7 +280,7 @@ npm run dev
 
 ## 別アプリへ転用するときの変更箇所
 
-- **フロントエンド画面**: `docs/index.html` の `echo` セクションと `docs/scripts/app.js` の `bindEchoEvents()` を自分のアプリの UI と処理に置き換えます (`config.js`, `api-client.js`, `pwa.js`, `sw.js` はそのまま流用できます)。
+- **フロントエンド画面**: API 接続設定は `docs/settings.html` / `docs/scripts/settings.js` に分離されているため、トップページの `docs/index.html` と `docs/scripts/app.js` だけを自分のアプリの UI と処理に置き換えれば済みます (`config.js`, `api-client.js`, `pwa.js`, `sw.js`, `settings.html`, `settings.js` はそのまま流用できます)。
 - **バックエンド API**: `gas/Code.gs` の `switch (request.action)` にアプリのアクションを追加します。スプレッドシートや `PropertiesService` へ書き込む場合は `LockService.getScriptLock()` で排他制御してください。
 - **アプリ名・アイコン**: `docs/manifest.webmanifest`、`docs/index.html`、`docs/icons/*.png` を差し替えます。
 - **キャッシュの更新**: `docs/` のアセット構成やコードを更新した際は、`docs/sw.js` の `CACHE_VERSION` (および必要なら `PRECACHE_URLS`) を更新してください。
