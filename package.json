@@ -1,0 +1,22 @@
+{
+  "name": "gas-pwa-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static PWA on GitHub Pages connected to a Google Apps Script JSON API.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "npm run dev",
+    "gas:login": "clasp login",
+    "gas:push": "clasp push",
+    "gas:push:watch": "clasp push --watch",
+    "gas:pull": "clasp pull",
+    "gas:deployments": "clasp deployments",
+    "gas:open": "clasp open"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1"
+  }
+}

@@ -1,0 +1,6 @@
+# Patterns are evaluated relative to rootDir ("gas") defined in .clasp.json.
+**/*
+!appsscript.json
+!**/*.gs
+!**/*.js
+!**/*.html

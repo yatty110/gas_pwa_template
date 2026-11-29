@@ -1,0 +1,344 @@
+@layer base, theme, components, utilities;
+
+@layer theme {
+  :root {
+    color-scheme: light dark;
+
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-subtle: #f1f5f9;
+    --color-text: #0f172a;
+    --color-text-muted: #475569;
+    --color-border: #cbd5e1;
+    --color-input-border: #64748b;
+    --color-primary: #1e3a8a;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-text: #ffffff;
+    --color-danger: #b91c1c;
+    --color-danger-hover: #991b1b;
+    --color-danger-text: #ffffff;
+    --color-success-bg: #dcfce7;
+    --color-success-text: #166534;
+    --color-error-bg: #fee2e2;
+    --color-error-text: #991b1b;
+    --color-focus: #2563eb;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --max-width: 40rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #0f172a;
+      --color-surface: #1e293b;
+      --color-surface-subtle: #334155;
+      --color-text: #f8fafc;
+      --color-text-muted: #cbd5e1;
+      --color-border: #334155;
+      --color-input-border: #94a3b8;
+      --color-primary: #3b82f6;
+      --color-primary-hover: #60a5fa;
+      --color-primary-text: #0f172a;
+      --color-danger: #ef4444;
+      --color-danger-hover: #f87171;
+      --color-danger-text: #0f172a;
+      --color-success-bg: #14532d;
+      --color-success-text: #dcfce7;
+      --color-error-bg: #7f1d1d;
+      --color-error-text: #fee2e2;
+      --color-focus: #93c5fd;
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-inline-start: env(safe-area-inset-left, 0px);
+    padding-inline-end: env(safe-area-inset-right, 0px);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+  }
+
+  h1, h2, p, pre {
+    margin-block-start: 0;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+    margin-block-end: 0;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    line-height: 1.35;
+    margin-block-end: var(--space-3);
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.9em;
+    background-color: var(--color-surface-subtle);
+    padding-inline: var(--space-1);
+    border-radius: 0.25rem;
+  }
+
+  pre code {
+    background-color: transparent;
+    padding-inline: 0;
+  }
+
+  input,
+  button {
+    font: inherit;
+    box-sizing: border-box;
+  }
+
+  /* Keep font-size >= 1rem (16px) on inputs to prevent iOS Safari auto-zoom. */
+  input {
+    font-size: max(1rem, 1em);
+    inline-size: 100%;
+    padding: var(--space-3);
+    min-block-size: 48px;
+    border: 1.5px solid var(--color-input-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  input:user-invalid,
+  input[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  button,
+  .button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 48px;
+    padding-inline: var(--space-4);
+    padding-block: var(--space-2);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  :where(a, button, input, summary, pre):focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (pointer: coarse) {
+    input,
+    button,
+    .button-link {
+      min-block-size: 52px;
+    }
+  }
+}
+
+@layer components {
+  .container {
+    inline-size: min(100% - 2rem, var(--max-width));
+    margin-inline: auto;
+  }
+
+  .app-header {
+    background-color: var(--color-surface);
+    border-block-end: 1px solid var(--color-border);
+    padding-block-start: calc(var(--space-3) + env(safe-area-inset-top, 0px));
+    padding-block-end: var(--space-3);
+  }
+
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .header-title-group {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .main-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+  }
+
+  .app-footer {
+    border-block-start: 1px solid var(--color-border);
+    padding-block: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+
+  .disclosure-summary {
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding-block: var(--space-1);
+  }
+
+  .disclosure-body {
+    margin-block-start: var(--space-3);
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-block-end: var(--space-4);
+  }
+
+  .form-field label {
+    font-weight: 600;
+  }
+
+  .password-row {
+    display: flex;
+    gap: var(--space-2);
+    align-items: stretch;
+  }
+
+  .password-row input {
+    flex: 1;
+  }
+
+  .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .button-primary,
+  .button-link {
+    background-color: var(--color-primary);
+    color: var(--color-primary-text);
+  }
+
+  .button-primary:hover:not(:disabled):not([aria-disabled="true"]),
+  .button-link:hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  .button-secondary {
+    background-color: var(--color-surface-subtle);
+    color: var(--color-text);
+    border-color: var(--color-border);
+  }
+
+  .button-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    border-color: var(--color-input-border);
+  }
+
+  .button-danger {
+    background-color: var(--color-danger);
+    color: var(--color-danger-text);
+  }
+
+  .button-danger:hover:not(:disabled):not([aria-disabled="true"]) {
+    background-color: var(--color-danger-hover);
+  }
+
+  button:disabled,
+  button[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--space-2);
+    padding-block: 0.15rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-block-end: 0;
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+  }
+
+  .badge[data-state="offline"] {
+    background-color: var(--color-error-bg);
+    color: var(--color-error-text);
+  }
+
+  .status-banner,
+  .status-text {
+    margin-block-start: var(--space-3);
+    margin-block-end: 0;
+    font-size: 0.9rem;
+    min-block-size: 1.4em;
+  }
+
+  .status-banner {
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    margin-block-start: 0;
+  }
+
+  .status-text[data-tone="error"] {
+    color: var(--color-error-text);
+    background-color: var(--color-error-bg);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+
+  .status-text[data-tone="success"] {
+    color: var(--color-success-text);
+    background-color: var(--color-success-bg);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+
+  .response-output {
+    margin-block-start: var(--space-3);
+    margin-block-end: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-subtle);
+    overflow-x: auto;
+    font-size: 0.875rem;
+  }
+}
+
+@layer utilities {
+  [hidden] {
+    display: none !important;
+  }
+}
